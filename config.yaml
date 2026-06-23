@@ -1,0 +1,110 @@
+# =============================================================================
+# Handwritten Digit Recognition System - Configuration File
+# =============================================================================
+
+project:
+  name: "Handwritten Digit Recognition System"
+  version: "1.0.0"
+  description: "End-to-end ML pipeline for MNIST digit classification"
+  author: "ML Engineering Team"
+  random_seed: 42
+
+data:
+  dataset: "mnist"
+  num_classes: 10
+  image_size: 28
+  channels: 1
+  train_size: 60000
+  test_size: 10000
+  validation_split: 0.1
+
+preprocessing:
+  normalize: true
+  pixel_min: 0
+  pixel_max: 1
+  reshape_cnn: true  # Reshape to (28, 28, 1)
+
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 3
+
+models:
+  logistic_regression:
+    enabled: true
+    max_iter: 1000
+    solver: "saga"
+    param_grid:
+      C: [0.1, 1.0, 10.0]
+      solver: ["saga"]
+
+  knn:
+    enabled: true
+    param_grid:
+      n_neighbors: [3, 5, 7]
+      weights: ["uniform", "distance"]
+      metric: ["euclidean", "manhattan"]
+
+  random_forest:
+    enabled: true
+    param_grid:
+      n_estimators: [100, 200]
+      max_depth: [10, 20, null]
+      min_samples_split: [2, 5]
+
+  svm:
+    enabled: true
+    param_grid:
+      C: [0.1, 1.0, 10.0]
+      kernel: ["rbf", "linear"]
+      gamma: ["scale", "auto"]
+
+  cnn:
+    enabled: true
+    epochs: 20
+    batch_size: 128
+    learning_rate: 0.001
+    dropout_rate: 0.25
+    filters: [32, 64]
+    kernel_size: 3
+    pool_size: 2
+    dense_units: 128
+    patience: 5
+
+paths:
+  models_dir: "models"
+  reports_dir: "reports"
+  logs_dir: "logs"
+  best_model_pkl: "models/best_model.pkl"
+  cnn_model_h5: "models/cnn_model.h5"
+  label_encoder: "models/label_encoder.pkl"
+  scaler: "models/scaler.pkl"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  reload: false
+  log_level: "info"
+  max_image_size_mb: 5
+  allowed_extensions: ["png", "jpg", "jpeg", "bmp", "gif"]
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "handwritten_digit_recognition"
+  run_name_prefix: "digit_clf"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - training_time
+    - inference_time
+  average: "weighted"

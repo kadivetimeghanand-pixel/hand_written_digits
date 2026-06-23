@@ -1,0 +1,13 @@
+FAST TRAINING PIPELINE - SUMMARY
+======================================================================
+
+Total Time: 258 seconds (4.30 minutes)
+Best Model: CNN
+
+Model                Accuracy     F1 Score    
+--------------------------------------------------
+Logistic Regression       92.42%       92.40%
+KNN                       97.09%       97.09%
+Random Forest             96.86%       96.86%
+Linear SVM                91.65%       91.62%
+CNN                       98.79%       98.79%
